@@ -1,0 +1,44 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Inter:wght@400;600&family=Roboto:wght@400&display=swap");
+
+/*
+  The Figma export bakes each font's style name into the font-family value
+  itself (e.g. font-family: 'Plus Jakarta Sans:Medium'), which is Figma's
+  internal naming convention, not a real CSS family name. Since no @font-face
+  above registers a family with that literal name, every element using it
+  silently falls back to the generic `sans-serif` at the end of the stack.
+  That's harmless for single-line text, but it breaks the many per-word,
+  fixed-width heading fragments elsewhere on the page (their box widths were
+  measured against real Plus Jakarta Sans/Inter/Geist Mono metrics), causing
+  words to visually overlap. Register the exact malformed names as aliases
+  so every one of those elements resolves to the intended real font.
+*/
+@font-face {
+  font-family: 'Plus Jakarta Sans:Medium';
+  font-weight: 500;
+  src: url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans:Regular';
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Geist Mono:Medium';
+  font-weight: 500;
+  src: url(https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Inter:Regular';
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Inter:Semi Bold';
+  font-weight: 600;
+  src: url(https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Roboto:Regular';
+  font-weight: 400;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbVmUiAo.woff2) format('woff2');
+}
